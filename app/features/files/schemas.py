@@ -1,12 +1,13 @@
 """Pydantic schemas for file operations."""
 
-from pydantic import BaseModel, Field
 from typing import Optional
+
+from pydantic import BaseModel, Field
 
 
 class FileUploadResponse(BaseModel):
     """Response schema for file upload."""
-    
+
     success: bool
     message: str
     file_path: str
@@ -16,7 +17,7 @@ class FileUploadResponse(BaseModel):
 
 class FileStats(BaseModel):
     """File processing statistics."""
-    
+
     total_lines: int = Field(..., description="Total number of lines in file")
     error_count: int = Field(0, description="Number of error lines found")
     warning_count: int = Field(0, description="Number of warning lines found")
@@ -24,7 +25,7 @@ class FileStats(BaseModel):
 
 class FileAnalysisResponse(BaseModel):
     """Response schema for file analysis."""
-    
+
     success: bool
     message: str
     analysis: FileStats

@@ -1,5 +1,7 @@
-import pytest
 import asyncio
+
+import pytest
+
 from app.core.utils.decorators import log_execution_time
 
 

@@ -1,6 +1,8 @@
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Enum, Index
-from sqlalchemy.sql import func
 import enum
+
+from sqlalchemy import Boolean, Column, DateTime, Enum, Index, Integer, String
+from sqlalchemy.sql import func
+
 from app.core.database import Base
 
 
@@ -13,7 +15,7 @@ class UserRole(str, enum.Enum):
 
 class User(Base):
     __tablename__ = "users"
-    
+
     id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String(255), nullable=False)
     email = Column(String(255), unique=True, nullable=False, index=True)
@@ -27,10 +29,10 @@ class User(Base):
     last_login = Column(DateTime, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
-    
+
     __table_args__ = (
-        Index('idx_email', 'email'),
-        Index('idx_role', 'role'),
-        Index('idx_active', 'is_active'),
-        Index('idx_google_id', 'google_id'),
+        Index("idx_email", "email"),
+        Index("idx_role", "role"),
+        Index("idx_active", "is_active"),
+        Index("idx_google_id", "google_id"),
     )

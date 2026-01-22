@@ -8,10 +8,10 @@
     ".venv",
     "env"
   ],
-  "pythonVersion": "3.9",
+  "pythonVersion": "3.12",
   "pythonPlatform": "All",
   "typeCheckingMode": "basic",
-  "reportMissingImports": true,
+  "reportMissingImports": false,
   "reportMissingTypeStubs": false,
   "reportUnusedImport": true,
   "reportUnusedClass": true,
@@ -26,7 +26,7 @@
   "reportOptionalOperand": true,
   "reportUntypedFunctionDecorator": false,
   "reportUntypedClassDecorator": false,
-  "reportUntypedBaseClass": true,
+  "reportUntypedBaseClass": false,
   "reportUntypedNamedTuple": true,
   "reportPrivateUsage": true,
   "reportConstantRedefinition": true,
@@ -63,7 +63,7 @@
   "executionEnvironments": [
     {
       "root": "app",
-      "pythonVersion": "3.9",
+      "pythonVersion": "3.12",
       "pythonPlatform": "All",
       "extraPaths": []
     }

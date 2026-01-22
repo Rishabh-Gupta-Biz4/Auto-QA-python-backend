@@ -1,11 +1,11 @@
-from app.models.user import User
+from app.models.audit_log import AuditLog
+from app.models.bug_report import BugReport
 from app.models.project import Project
-from app.models.test_flow import TestFlow
 from app.models.test_case import TestCase
 from app.models.test_execution import TestExecution
-from app.models.bug_report import BugReport
+from app.models.test_flow import TestFlow
 from app.models.test_report import TestReport
-from app.models.audit_log import AuditLog
+from app.models.user import User
 
 __all__ = [
     "User",
