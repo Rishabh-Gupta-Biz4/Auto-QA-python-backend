@@ -1,0 +1,30 @@
+{
+  "name": "auto-qa-python-backend",
+  "version": "1.0.0",
+  "description": "Auto QA FastAPI Backend",
+  "scripts": {
+    "setup": "python scripts/setup-hooks.py",
+    "format": "python scripts/format.py",
+    "format:check": "black --check app tests && isort --check app tests",
+    "lint": "flake8 app tests",
+    "type-check": "python scripts/type-check.py",
+    "pyright": "pyright",
+    "mypy": "mypy app",
+    "test": "python scripts/test.py",
+    "test:watch": "pytest-watch",
+    "test:cov": "pytest --cov=app --cov-report=html --cov-report=term",
+    "dev": "python run.py",
+    "start": "uvicorn app.main:app --host 0.0.0.0 --port 8000",
+    "clean": "python -c \"import shutil, pathlib; [shutil.rmtree(p) for p in pathlib.Path('.').rglob('__pycache__')]\"",
+    "hooks:install": "pre-commit install",
+    "hooks:run": "pre-commit run --all-files"
+  },
+  "keywords": [
+    "fastapi",
+    "python",
+    "backend",
+    "auto-qa"
+  ],
+  "author": "",
+  "license": "MIT"
+}
