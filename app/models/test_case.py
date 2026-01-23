@@ -12,6 +12,7 @@ from sqlalchemy import (
     String,
     Text,
 )
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.core.database import Base
@@ -68,11 +69,23 @@ class TestCase(Base):
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
+    # Relationships
+    test_flow = relationship("TestFlow", back_populates="test_cases")
+    project = relationship("Project", back_populates="test_cases")
+    executions = relationship("TestExecution", back_populates="test_case", cascade="all, delete-orphan")
+
     __table_args__ = (
+        # Single column indexes
         Index("idx_test_flow_id", "test_flow_id"),
         Index("idx_project_id", "project_id"),
         Index("idx_test_type", "test_type"),
         Index("idx_category", "category"),
         Index("idx_priority", "priority"),
         Index("idx_active", "is_active"),
+        # Composite indexes for common query patterns
+        Index("idx_project_active", "project_id", "is_active"),
+        Index("idx_project_type", "project_id", "test_type"),
+        Index("idx_project_priority", "project_id", "priority", "is_active"),
+        Index("idx_flow_active", "test_flow_id", "is_active"),
+        Index("idx_created_at", "created_at"),
     )

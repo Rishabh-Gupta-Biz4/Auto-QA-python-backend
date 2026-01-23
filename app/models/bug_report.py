@@ -1,6 +1,7 @@
 import enum
 
 from sqlalchemy import JSON, Column, DateTime, Enum, ForeignKey, Index, Integer, String, Text
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.core.database import Base
@@ -38,10 +39,25 @@ class BugReport(Base):
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
 
+    # Relationships
+    test_execution = relationship("TestExecution", back_populates="bug_reports")
+    project = relationship("Project", back_populates="bug_reports")
+    reporter = relationship("User", back_populates="bug_reports_created", foreign_keys=[reported_by])
+    assignee = relationship("User", back_populates="bug_reports_assigned", foreign_keys=[assigned_to])
+
     __table_args__ = (
+        # Single column indexes
         Index("idx_test_execution_id", "test_execution_id"),
         Index("idx_project_id", "project_id"),
         Index("idx_severity", "severity"),
         Index("idx_status", "status"),
         Index("idx_reported_by", "reported_by"),
+        Index("idx_assigned_to", "assigned_to"),
+        # Composite indexes for filtering
+        Index("idx_project_status", "project_id", "status"),
+        Index("idx_project_severity", "project_id", "severity", "status"),
+        Index("idx_assigned_status", "assigned_to", "status"),
+        Index("idx_status_severity", "status", "severity"),
+        # Timestamp index for sorting
+        Index("idx_created_at", "created_at"),
     )

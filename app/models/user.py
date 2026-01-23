@@ -1,6 +1,7 @@
 import enum
 
 from sqlalchemy import Boolean, Column, DateTime, Enum, Index, Integer, String
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.core.database import Base
@@ -29,6 +30,15 @@ class User(Base):
     last_login = Column(DateTime, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, server_default=func.now(), onupdate=func.now())
+
+    # Relationships
+    projects = relationship("Project", back_populates="creator", foreign_keys="Project.created_by")
+    test_flows = relationship("TestFlow", back_populates="creator", foreign_keys="TestFlow.created_by")
+    test_executions = relationship("TestExecution", back_populates="executor", foreign_keys="TestExecution.executed_by")
+    bug_reports_created = relationship("BugReport", back_populates="reporter", foreign_keys="BugReport.reported_by")
+    bug_reports_assigned = relationship("BugReport", back_populates="assignee", foreign_keys="BugReport.assigned_to")
+    test_reports = relationship("TestReport", back_populates="generator", foreign_keys="TestReport.generated_by")
+    audit_logs = relationship("AuditLog", back_populates="user", foreign_keys="AuditLog.user_id")
 
     __table_args__ = (
         Index("idx_email", "email"),

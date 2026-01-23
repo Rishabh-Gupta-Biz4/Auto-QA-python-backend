@@ -1,5 +1,5 @@
 import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 
 from jose import JWTError, jwt
@@ -27,14 +27,21 @@ def create_access_token(data: Dict[str, Any], expires_delta: Optional[timedelta]
     to_encode = data.copy()
 
     if expires_delta:
-        expire = datetime.utcnow() + expires_delta
+        expire = datetime.now(timezone.utc) + expires_delta
     else:
         expire_seconds = convert_time_to_seconds(settings.JWT_EXPIRES_IN)
-        expire = datetime.utcnow() + timedelta(seconds=expire_seconds)
+        expire = datetime.now(timezone.utc) + timedelta(seconds=expire_seconds)
 
+    to_encode.update({"exp": expire})
+    
+    # Add userId and id fields for compatibility with frontend and middleware
+    if "sub" in to_encode:
+        user_id = to_encode["sub"]
+        to_encode["userId"] = int(user_id) if isinstance(user_id, str) else user_id
+        to_encode["id"] = int(user_id) if isinstance(user_id, str) else user_id
+    
     to_encode.update(
         {
-            "exp": expire,
             "iat": datetime.utcnow(),
             "iss": settings.JWT_ISSUER,
             "aud": settings.JWT_AUDIENCE,
@@ -51,6 +58,12 @@ def create_refresh_token(data: Dict[str, Any]) -> str:
     expire = datetime.utcnow() + timedelta(seconds=expire_seconds)
 
     to_encode.update({"exp": expire, "iat": datetime.utcnow(), "type": "refresh"})
+    
+    # Add userId and id fields for compatibility with frontend and middleware
+    if "sub" in to_encode:
+        user_id = to_encode["sub"]
+        to_encode["userId"] = int(user_id) if isinstance(user_id, str) else user_id
+        to_encode["id"] = int(user_id) if isinstance(user_id, str) else user_id
 
     encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=ALGORITHM)
     return encoded_jwt

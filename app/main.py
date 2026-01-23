@@ -14,6 +14,8 @@ from app.core.logging import logger
 from app.features.auth.google_oauth import router as google_oauth_router
 from app.features.auth.routes import router as auth_router
 from app.features.files.routes import router as files_router
+from app.features.test_cases.routes import router as test_cases_router
+from app.features.users.routes import router as users_router
 
 settings = get_settings()
 
@@ -106,6 +108,8 @@ async def health_check():
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(google_oauth_router, prefix="/api/v1")
 app.include_router(files_router, prefix="/api/v1")
+app.include_router(test_cases_router, prefix="/api/v1")
+app.include_router(users_router, prefix="/api/v1")
 
 
 @app.get("/")

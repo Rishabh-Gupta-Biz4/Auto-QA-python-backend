@@ -20,6 +20,8 @@ class Settings(BaseSettings):
     DB_TIMEOUT: int = 60000
 
     JWT_SECRET: str = "your-super-secret-jwt-key-change-this-in-production"
+    JWT_SECRET_KEY: str = "your-super-secret-jwt-key-change-this-in-production"
+    JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRES_IN: str = "24h"
     JWT_REFRESH_EXPIRES_IN: str = "7d"
     JWT_ISSUER: str = "auto-qa-backend"
